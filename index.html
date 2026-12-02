@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>skinwise. — clinical formulation atelier</title>
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="skinwise. — clinical formulation atelier">
+    <meta name="description" content="A warm, gallery-grade skincare formulation studio powered by clinical dermatology guidelines and ingredient chemistry analytics.">
+    
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Ambient Decorative Blur Orbs -->
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+
+        <!-- Floating Glassmorphic Navigator -->
+        <header class="app-header floating-navigator">
+            <div class="header-container">
+                <div class="brand-block" onclick="window.switchTab('tab-home')" style="cursor: pointer;">
+                    <span class="brand-name">skinwise<span class="brand-asterisk" title="Clinical research & formulation annotation">*</span></span>
+                    <span class="brand-edition-pill">clinical</span>
+                </div>
+
+                <!-- Minimal Navbar Text Links -->
+                <nav class="header-center-links">
+                    <a href="#living-hero" onclick="event.preventDefault(); window.navigateHomeSection('living-hero')">Ecosystem</a>
+                    <a href="#bento-moodboard" onclick="event.preventDefault(); window.navigateHomeSection('bento-moodboard')">Bento Lab</a>
+                    <a href="#biome-methodology" onclick="event.preventDefault(); window.navigateHomeSection('biome-methodology')">Methodology</a>
+                    <a href="#pantry-shelf-preview" onclick="event.preventDefault(); window.navigateHomeSection('pantry-shelf-preview')">Pantry</a>
+                    <a href="#telehealth" onclick="event.preventDefault(); window.switchTab('tab-telehealth')">Telehealth</a>
+                </nav>
+
+                <!-- Minimal Action Controls -->
+                <div class="header-actions">
+                    <button class="btn-text-nav" id="load-demo-btn" title="Load Derm-Approved Demo Profile">
+                        <i data-lucide="sparkles"></i> Load Sample
+                    </button>
+                    <button class="btn-live-derm-nav" onclick="window.switchTab('tab-telehealth')" title="Live Dermatologist Video Consultation">
+                        <span class="live-dot-pulse"></span> Live Derm ✦
+                    </button>
+                    <button class="btn-dark-pill" onclick="window.switchTab('tab-assessment')">
+                        Start Quiz ↗
+                    </button>
+                    <button class="btn-chat-trigger" id="open-ai-chat-btn" title="Ask Skincare Studio AI">
+                        <i data-lucide="message-circle"></i>
+                        <span class="chat-dot"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Minimalist Underline Navigation Tabs -->
+            <nav class="module-navbar">
+                <div class="nav-scroll-wrap">
+                    <button class="nav-tab active" data-tab="tab-home">
+                        ✦ Home
+                    </button>
+                    <button class="nav-tab" data-tab="tab-assessment">
+                        01. Assessment
+                    </button>
+                    <button class="nav-tab" data-tab="tab-dashboard">
+                        02. Skin Profile
+                    </button>
+                    <button class="nav-tab" data-tab="tab-routine">
+                        03. AM/PM Routine
+                    </button>
+                    <button class="nav-tab" data-tab="tab-conflicts">
+                        04. Conflict Matrix
+                    </button>
+                    <button class="nav-tab" data-tab="tab-inci">
+                        05. INCI Decoder
+                    </button>
+                    <button class="nav-tab" data-tab="tab-catalog">
+                        06. Catalog Match
+                    </button>
+                    <button class="nav-tab" data-tab="tab-journal">
+                        07. Progress Journal
+                    </button>
+                    <button class="nav-tab" data-tab="tab-shelf">
+                        08. Pantry Shelf
+                    </button>
+                    <button class="nav-tab" data-tab="tab-telehealth">
+                        09. Live Consult <span class="badge-live-dot"></span>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Workspace Container -->
+        <main class="main-content">
+
+            <!-- MODULE 0: EDITORIAL HOME LANDING PAGE -->
+            <section class="tab-pane active" id="tab-home">
+                <!-- 1. THE LIVING HERO (Asymmetrical & Atmospheric) -->
+                <div class="home-hero-spread" id="living-hero">
+                    <div class="hero-text-col">
+                        <div class="hero-badge-wrap">
+                            <span class="micro-badge-line">• WHERE BIOLOGICAL CHEMISTRY MEETS INTUITIVE LUXURY</span>
+                        </div>
+                        <h1 class="hero-editorial-headline">
+                            Your skin is a <em>living ecosystem</em>.<br>Let’s treat it like one.
+                        </h1>
+                        <p class="hero-editorial-subtitle">
+                            SkinWise decodes cellular barrier lipid density, diurnal cortisol spikes, and microclimate humidity to formulate conflict-free, bio-compatible daily routines.
+                        </p>
+                        
+                        <div class="hero-cta-group">
+                            <button class="btn-hero-primary" onclick="window.switchTab('tab-assessment')">
+                                <span class="btn-ripple-wave"></span>
+                                Diagnose My Skin ✦
+                            </button>
+                            <button class="btn-hero-secondary" onclick="window.switchTab('tab-conflicts')">
+                                Inspect Routine Clashes (No-Sign Up) →
+                            </button>
+                        </div>
+
+                        <!-- Microscopic Biological Safeguards -->
+                        <div class="hero-micro-traits">
+                            <div class="trait-pill"><i data-lucide="shield-check"></i> pH 5.5 Acid Mantle</div>
+                            <div class="trait-pill"><i data-lucide="sparkles"></i> 0% Active Collisions</div>
+                            <div class="trait-pill"><i data-lucide="droplet"></i> 3:1:1 Ceramide Balance</div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Microscopic Bio-Grid Live Card -->
+                    <div class="hero-visual-col">
+                        <div class="hero-bio-grid-card">
+                            <div class="bio-card-header">
+                                <div class="scan-meta">
+                                    <span class="live-dot-pulse"></span>
+                                    <span class="scan-title">LIVE CELLULAR BIO-SCAN</span>
+                                </div>
+                                <span class="scan-tag" id="home-bio-sens-tag">SENS-INDEX: 0.62</span>
+                            </div>
+
+                            <!-- Simulated Microscopic Network Overlay -->
+                            <div class="microscopic-canvas-wrap">
+                                <div class="cellular-lattice-bg"></div>
+                                
+                                <!-- Center Mantle Core -->
+                                <div class="bio-node node-center" title="Core Stratum Corneum">
+                                    <span class="node-pulse-ring"></span>
+                                    <span class="node-core"></span>
+                                    <span class="node-center-label">Epidermal Mantle</span>
+                                </div>
+
+                                <!-- Node 1: Barrier Balance -->
+                                <div class="bio-node node-top-left">
+                                    <span class="node-dot safe"></span>
+                                    <div class="node-info">
+                                        <strong>Barrier Resilience</strong>
+                                        <span id="home-bio-resilience">64% Resilient</span>
+                                    </div>
+                                </div>
+
+                                <!-- Node 2: Surface pH -->
+                                <div class="bio-node node-top-right">
+                                    <span class="node-dot safe"></span>
+                                    <div class="node-info">
+                                        <strong>Surface pH</strong>
+                                        <span>5.5 Acid Optimum</span>
+                                    </div>
+                                </div>
+
+                                <!-- Node 3: Lipid Density -->
+                                <div class="bio-node node-bottom-left">
+                                    <span class="node-dot safe"></span>
+                                    <div class="node-info">
+                                        <strong>Biomimetic Lipids</strong>
+                                        <span>Ceramides 3:1:1</span>
+                                    </div>
+                                </div>
+
+                                <!-- Node 4: TEWL Flux -->
+                                <div class="bio-node node-bottom-right">
+                                    <span class="node-dot warn"></span>
+                                    <div class="node-info">
+                                        <strong>TEWL Flux Risk</strong>
+                                        <span id="home-bio-tewl">Arid Air / Moderate</span>
+                                    </div>
+                                </div>
+
+                                <!-- Connecting SVG Network Lines -->
+                                <svg class="bio-connector-svg" viewBox="0 0 360 240" preserveAspectRatio="none">
+                                    <line x1="80" y1="50" x2="180" y2="120" stroke="rgba(168,109,107,0.35)" stroke-dasharray="4 4" />
+                                    <line x1="280" y1="50" x2="180" y2="120" stroke="rgba(168,109,107,0.35)" stroke-dasharray="4 4" />
+                                    <line x1="80" y1="190" x2="180" y2="120" stroke="rgba(168,109,107,0.35)" stroke-dasharray="4 4" />
+                                    <line x1="280" y1="190" x2="180" y2="120" stroke="rgba(168,109,107,0.35)" stroke-dasharray="4 4" />
+                                </svg>
+                            </div>
+
+                            <div class="bio-card-footer">
+                                <span>Algorithm: BiomeMatrix™ v2.6</span>
+                                <button class="btn-text-action" onclick="window.switchTab('tab-dashboard')">View Full Diagnostics →</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. SCIENTIFIC SEAL & SCROLLING METRICS MARQUEE -->
+                <div class="marquee-ticker-wrap">
+                    <div class="marquee-content">
+                        <span>✦ 98.4% Conflict-Free Routine Adherence</span>
+                        <span class="m-dot">•</span>
+                        <span>✦ Barrier-First Lipid Formulation Logic</span>
+                        <span class="m-dot">•</span>
+                        <span>✦ 1,200+ Clean INCI Profiles Cross-Referenced</span>
+                        <span class="m-dot">•</span>
+                        <span>✦ Honest Brand-Agnostic Matching</span>
+                        <span class="m-dot">•</span>
+                        <span>✦ pH 5.5 Acid Mantle Preserved</span>
+                        <span class="m-dot">•</span>
+                        <span>✦ Zero Chemical Inactivation Guaranteed</span>
+                        <span class="m-dot">•</span>
+                        <span>✦ 98.4% Conflict-Free Routine Adherence</span>
+                        <span class="m-dot">•</span>
+                        <span>✦ Barrier-First Lipid Formulation Logic</span>
+                        <span class="m-dot">•</span>
+                        <span>✦ 1,200+ Clean INCI Profiles Cross-Referenced</span>
+                        <span class="m-dot">•</span>
+                        <span>✦ Honest Brand-Agnostic Matching</span>
+                        <span class="m-dot">•</span>
+                        <span>✦ pH 5.5 Acid Mantle Preserved</span>
+                        <span class="m-dot">•</span>
+                        <span>✦ Zero Chemical Inactivation Guaranteed</span>
+                    </div>
+                </div>
+
+                <!-- 3. THE BENTO MOODBOARD (Dynamic 6-Card Interactive Portfolio) -->
+                <div class="home-section" id="bento-moodboard">
+                    <div class="section-title-center">
+                        <span class="micro-kicker">THE BENTO MOODBOARD • EXPERIMENTAL PORTFOLIO</span>
+                        <h2 class="editorial-title">Artisan Skincare Meets <em>Algorithmic Precision</em></h2>
+                        <p class="editorial-subtitle">Tactile, interactive preview modules designed for scientific clarity and soothing daily ritual.</p>
+                    </div>
+
+                    <div class="bento-grid-moodboard">
+                        <!-- BENTO CARD 1: Aesthetic Quiz (Span 2) -->
+                        <div class="bento-card bento-quiz" onclick="window.switchTab('tab-assessment')">
+                            <div class="bento-badge"><i data-lucide="clipboard-list"></i> MODULE 01 • INTAKE</div>
+                            <h3>The Diagnostic Intake</h3>
+                            <p>Interactive self-assessment mapping your baseline sebum values, sensitivity triggers, and barrier resilience.</p>
+                            
+                            <!-- Floating Interactive Choice Pills -->
+                            <div class="bento-floating-pills">
+                                <span class="bento-pill pill-p1">Dry & Flaky?</span>
+                                <span class="bento-pill pill-p2">Congested T-Zone?</span>
+                                <span class="bento-pill pill-p3">Stinging After Actives?</span>
+                                <span class="bento-pill pill-p4">Persistent Redness?</span>
+                                <span class="bento-pill pill-p5">Hormonal Acne?</span>
+                            </div>
+                            
+                            <div class="bento-card-footer">
+                                <span class="bento-action-link">Launch 5-Step Wizard →</span>
+                                <span class="bento-note">Takes ~2 minutes</span>
+                            </div>
+                        </div>
+
+                        <!-- BENTO CARD 2: Layering Studio (Step Ordering) -->
+                        <div class="bento-card bento-routine" onclick="window.switchTab('tab-routine')">
+                            <div class="bento-badge"><i data-lucide="layers"></i> MODULE 03 • SEQUENCING</div>
+                            <h3>Chrono-Routine Layering</h3>
+                            <p>Ordered by molecular weight and pH value so active serums penetrate without lipid barrier disruption.</p>
+                            
+                            <!-- 3D Expanding Stack of Steps -->
+                            <div class="stacked-recipe-deck">
+                                <div class="recipe-card-mini card-step-1">
+                                    <span class="r-step">01</span>
+                                    <div class="r-info">
+                                        <strong>Gentle Cleanser</strong>
+                                        <span>Amino acid surfactants • pH 5.5</span>
+                                    </div>
+                                </div>
+                                <div class="recipe-card-mini card-step-2">
+                                    <span class="r-step">02</span>
+                                    <div class="r-info">
+                                        <strong>Direct Actives</strong>
+                                        <span>2% BHA / L-Ascorbic • Low pH</span>
+                                    </div>
+                                </div>
+                                <div class="recipe-card-mini card-step-3">
+                                    <span class="r-step">03</span>
+                                    <div class="r-info">
+                                        <strong>Ceramide Emollient</strong>
+                                        <span>3:1:1 Biomimetic lipids • Seal</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bento-card-footer">
+                                <span class="bento-action-link">Open Routine Builder →</span>
+                            </div>
+                        </div>
+
+                        <!-- BENTO CARD 3: Collision Lab (Test Tubes) -->
+                        <div class="bento-card bento-collision" onclick="window.switchTab('tab-conflicts')">
+                            <div class="bento-badge"><i data-lucide="git-compare"></i> MODULE 04 • COMPATIBILITY</div>
+                            <h3>Ingredient Collision Lab</h3>
+                            <p>Prevent cutaneous irritation by testing chemical synergies and pH clashes before application.</p>
+                            
+                            <!-- Test Tube Visual preview -->
+                            <div class="test-tubes-visual">
+                                <div class="test-tube tube-a">
+                                    <div class="tube-liquid liquid-rose"></div>
+                                    <span class="tube-label">Retinol 0.3%</span>
+                                </div>
+                                <div class="collision-spark"><i data-lucide="zap"></i></div>
+                                <div class="test-tube tube-b">
+                                    <div class="tube-liquid liquid-amber"></div>
+                                    <span class="tube-label">Vitamin C 15%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="collision-caution-ribbon">
+                                <span class="c-badge">CAUTION</span>
+                                <span>pH Collision • Separate AM / PM</span>
+                            </div>
+                            
+                            <div class="bento-card-footer">
+                                <span class="bento-action-link">Test Any Two Actives →</span>
+                            </div>
+                        </div>
+
+                        <!-- BENTO CARD 4: INCI Decoder Scanner -->
+                        <div class="bento-card bento-inci" onclick="window.switchTab('tab-inci')">
+                            <div class="bento-badge"><i data-lucide="flask-conical"></i> MODULE 05 • INCI DECODER</div>
+                            <h3>INCI Formulation Decoder</h3>
+                            <p>Paste or upload raw ingredient lists to extract bioactive molecules and allergen alerts.</p>
+                            
+                            <!-- Camera Crosshair & Falling Waterfall Tags -->
+                            <div class="inci-scan-viewfinder">
+                                <div class="viewfinder-crosshair"></div>
+                                <div class="laser-scanner-line"></div>
+                                <div class="scrolling-inci-waterfall">
+                                    <span class="waterfall-tag">Squalane</span>
+                                    <span class="waterfall-tag active-tag">Ceramide NP</span>
+                                    <span class="waterfall-tag">Hyaluronic Acid</span>
+                                    <span class="waterfall-tag safe-tag">Centella Asiatica</span>
+                                    <span class="waterfall-tag">Niacinamide 5%</span>
+                                    <span class="waterfall-tag risk-tag">Parfum (0%)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bento-card-footer">
+                                <span class="bento-action-link">Paste Raw Formulation →</span>
+                            </div>
+                        </div>
+
+                        <!-- BENTO CARD 5: AI Assistant Atelier -->
+                        <div class="bento-card bento-assistant" onclick="document.getElementById('ai-chat-drawer').classList.add('open')">
+                            <div class="bento-badge"><i data-lucide="message-square-heart"></i> MODULE 08 • ASSISTANT</div>
+                            <h3>Aesthetician AI Atelier</h3>
+                            <p>Ask nuanced clinical formulation questions and receive personalized routine modifications.</p>
+                            
+                            <div class="mini-chat-notebook">
+                                <div class="notebook-bubble user-bubble">"My skin is peeling from Retinol, what do I adjust?"</div>
+                                <div class="notebook-bubble bot-bubble">"Buffer with Sandwich Method: Emollient → Retinol → Ceramide balm. Pause BHA for 7 days."</div>
+                            </div>
+                            
+                            <div class="bento-card-footer">
+                                <span class="bento-action-link">Open Clinical Chat Drawer →</span>
+                            </div>
+                        </div>
+
+                        <!-- BENTO CARD 6: Progress & Recovery Wave -->
+                        <div class="bento-card bento-progress" onclick="window.switchTab('tab-journal')">
+                            <div class="bento-badge"><i data-lucide="trending-up"></i> MODULE 07 • PROGRESS</div>
+                            <h3>Barrier Hydration Curve</h3>
+                            <p>Monitor physiological recovery milestones week over week.</p>
+                            
+                            <div class="mini-progress-preview">
+                                <div class="progress-stats-row">
+                                    <div class="stat-bubble">
+                                        <span class="stat-num" id="bento-stat-hydration">+40%</span>
+                                        <span class="stat-lbl">Hydration Gain</span>
+                                    </div>
+                                    <div class="stat-bubble">
+                                        <span class="stat-num" id="bento-stat-breakouts">-67%</span>
+                                        <span class="stat-lbl">Active Flare-Ups</span>
+                                    </div>
+                                </div>
+                                <div class="mini-wave-graph">
+                                    <svg viewBox="0 0 200 40" class="wave-svg">
+                                        <path d="M0,35 Q50,30 100,18 T200,8" fill="none" stroke="#A86D6B" stroke-width="2.5" />
+                                        <path d="M0,35 Q50,30 100,18 T200,8 L200,40 L0,40 Z" fill="rgba(168,109,107,0.12)" />
+                                    </svg>
+                                </div>
+                            </div>
+                            
+                            <div class="bento-card-footer">
+                                <span class="bento-action-link">View Recovery Log →</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. "THE BIOME LAB" METHODOLOGY TIMELINE -->
+                <div class="home-section" id="biome-methodology">
+                    <div class="section-title-center">
+                        <span class="micro-kicker">ARCHIVAL LABORATORY WORKFLOW</span>
+                        <h2 class="editorial-title">The Biome Lab <em>Methodology</em></h2>
+                        <p class="editorial-subtitle">How our clinical rules engine processes your parameters behind the scenes.</p>
+                    </div>
+
+                    <div class="timeline-biome-flow">
+                        <div class="biome-step-card">
+                            <span class="biome-step-num">01</span>
+                            <span class="biome-step-sub">INTAKE & BASELINE</span>
+                            <h4>Biomarker Profiling</h4>
+                            <p>We analyze natural sebum secretion, stratum corneum flaking, sensitivity threshold, and local environmental stress (UV index, humidity, air quality).</p>
+                        </div>
+                        <div class="biome-flow-arrow"><i data-lucide="arrow-right"></i></div>
+
+                        <div class="biome-step-card">
+                            <span class="biome-step-num">02</span>
+                            <span class="biome-step-sub">FORMULATION AUDIT</span>
+                            <h4>Clash Detection Engine</h4>
+                            <p>We cross-reference 500+ active ingredients and vehicle pH levels to eliminate irritation collisions like Retinol + Direct Glycolic Acid in the same step.</p>
+                        </div>
+                        <div class="biome-flow-arrow"><i data-lucide="arrow-right"></i></div>
+
+                        <div class="biome-step-card">
+                            <span class="biome-step-num">03</span>
+                            <span class="biome-step-sub">PRECISE SEQUENCING</span>
+                            <h4>Chrono-Optimization</h4>
+                            <p>Generates prioritized AM protection, PM cellular turnover, and a 4-night skin cycling recovery buffer to safeguard your lipid mantle.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. THE DIGITAL PANTRY / COSMETIC SHELF -->
+                <div class="home-section" id="pantry-shelf-preview">
+                    <div class="section-title-center">
+                        <span class="micro-kicker">PANTRY & EXPIRATION MANAGEMENT</span>
+                        <h2 class="editorial-title">The Digital Cosmetic <em>Shelf</em></h2>
+                        <p class="editorial-subtitle">Track Period-After-Opening (PAO) countdowns to ensure active molecules stay chemically potent.</p>
+                    </div>
+
+                    <div class="digital-shelf-stage">
+                        <div class="shelf-glass-line"></div>
+                        <div class="shelf-products-row" id="home-shelf-preview-row">
+                            <!-- Dynamically synced with live Pantry Shelf PAO countdowns -->
+                        </div>
+                        
+                        <div class="shelf-stage-action">
+                            <button class="btn-hero-primary" onclick="window.switchTab('tab-shelf')">
+                                Manage My Pantry Shelf (Module 08) →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 1: DYNAMIC MULTI-STEP DIAGNOSTIC ASSESSMENT -->
+            <section class="tab-pane" id="tab-assessment">
+                <div class="module-card wizard-editorial-card">
+                    <div class="wizard-header-meta">
+                        <span class="meta-kicker">INTAKE PROTOCOL • MODULE 01</span>
+                        <h2 class="editorial-title">Personalized Skin Diagnostic <em>Assessment</em></h2>
+                        <p class="editorial-subtitle">Answer 5 core dermatological parameters to establish your barrier baseline and formulation profile.</p>
+                    </div>
+
+                    <!-- Minimalist Hairline Stepper -->
+                    <div class="stepper-hairline-wrap">
+                        <div class="stepper-track">
+                            <div class="stepper-fill" id="wizard-progress-fill" style="width: 20%;"></div>
+                        </div>
+                        <div class="stepper-labels">
+                            <span class="step-lbl active" data-step="1">01. Baseline</span>
+                            <span class="step-lbl" data-step="2">02. Concerns</span>
+                            <span class="step-lbl" data-step="3">03. Sensitivity</span>
+                            <span class="step-lbl" data-step="4">04. Lifestyle</span>
+                            <span class="step-lbl" data-step="5">05. Preferences</span>
+                        </div>
+                    </div>
+
+                    <!-- Step Content Panes -->
+                    <form id="assessment-form" onsubmit="return false;">
+                        <!-- STEP 1: Skin Baseline -->
+                        <div class="wizard-step-pane active" id="step-pane-1">
+                            <h3 class="pane-subtitle">01 / Baseline Skin Type & Barrier State</h3>
+                            
+                            <div class="form-group">
+                                <label class="micro-label">PRIMARY SKIN TYPE</label>
+                                <div class="options-grid grid-4" id="opt-skin-type">
+                                    <button type="button" class="select-card active" data-value="Combination">
+                                        <div class="card-title">Combination</div>
+                                        <div class="card-desc">Oily T-zone, normal or dry perimeter</div>
+                                    </button>
+                                    <button type="button" class="select-card" data-value="Dry">
+                                        <div class="card-title">Dry</div>
+                                        <div class="card-desc">Tightness, flakiness, low sebum secretion</div>
+                                    </button>
+                                    <button type="button" class="select-card" data-value="Oily">
+                                        <div class="card-title">Oily</div>
+                                        <div class="card-desc">Persistent surface shine, enlarged pores</div>
+                                    </button>
+                                    <button type="button" class="select-card" data-value="Normal">
+                                        <div class="card-title">Normal</div>
+                                        <div class="card-desc">Balanced moisture, resilient mantle</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label class="micro-label">SURFACE TEXTURE</label>
+                                    <select class="form-select" id="field-texture">
+                                        <option value="Smooth & Uniform">Smooth & Uniform</option>
+                                        <option value="Rough & Flaky">Rough & Flaky</option>
+                                        <option value="Bumpy / Closed Comedones" selected>Bumpy / Closed Comedones</option>
+                                        <option value="Uneven & Coarse">Uneven & Coarse</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="micro-label">BARRIER CONDITION</label>
+                                    <select class="form-select" id="field-barrier">
+                                        <option value="Healthy Mantle">Healthy Mantle</option>
+                                        <option value="Compromised / Dehydrated" selected>Compromised / Dehydrated</option>
+                                        <option value="Severely Inflamed / Stung">Severely Inflamed / Stung</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 2: Concerns Matrix -->
+                        <div class="wizard-step-pane" id="step-pane-2">
+                            <h3 class="pane-subtitle">02 / Target Dermatological Concerns</h3>
+                            <div class="chip-selection-grid" id="opt-concerns">
+                                <button type="button" class="chip-toggle active" data-value="Acne & Blemishes">Acne & Active Blemishes</button>
+                                <button type="button" class="chip-toggle active" data-value="Hyperpigmentation">Hyperpigmentation & Melasma</button>
+                                <button type="button" class="chip-toggle" data-value="Barrier Damage">Compromised Barrier</button>
+                                <button type="button" class="chip-toggle" data-value="Fine Lines & Aging">Fine Lines & Aging</button>
+                                <button type="button" class="chip-toggle" data-value="Redness & Flushing">Redness & Flushing</button>
+                                <button type="button" class="chip-toggle" data-value="Dullness">Dullness & Uneven Tone</button>
+                                <button type="button" class="chip-toggle" data-value="Enlarged Pores">Enlarged Pores</button>
+                            </div>
+                        </div>
+
+                        <!-- STEP 3: Sensitivity -->
+                        <div class="wizard-step-pane" id="step-pane-3">
+                            <h3 class="pane-subtitle">03 / Sensitivity & Ingredient Allergies</h3>
+                            
+                            <div class="form-group">
+                                <label class="micro-label">OVERALL SENSITIVITY LEVEL</label>
+                                <div class="options-grid grid-3" id="opt-sensitivity">
+                                    <button type="button" class="select-card" data-value="Low">
+                                        <div class="card-title">Resilient</div>
+                                        <div class="card-desc">Tolerates direct acids easily</div>
+                                    </button>
+                                    <button type="button" class="select-card active" data-value="Moderate">
+                                        <div class="card-title">Moderate</div>
+                                        <div class="card-desc">Occasional stinging with high actives</div>
+                                    </button>
+                                    <button type="button" class="select-card" data-value="High / Rosacea">
+                                        <div class="card-title">Highly Reactive</div>
+                                        <div class="card-desc">Flushes easily with fragrance or AHA</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="micro-label">KNOWN ALLERGENS / EXCLUSIONS</label>
+                                <div class="chip-selection-grid" id="opt-allergies">
+                                    <button type="button" class="chip-toggle active" data-value="Synthetic Fragrance">Synthetic Fragrance</button>
+                                    <button type="button" class="chip-toggle active" data-value="Essential Oils">Essential Oils</button>
+                                    <button type="button" class="chip-toggle" data-value="High AHA Glycolic Acid">High AHA (>10%)</button>
+                                    <button type="button" class="chip-toggle" data-value="Pure L-Ascorbic Acid">Pure L-Ascorbic Acid</button>
+                                    <button type="button" class="chip-toggle" data-value="Benzoyl Peroxide">Benzoyl Peroxide</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 4: Lifestyle & Climate -->
+                        <div class="wizard-step-pane" id="step-pane-4">
+                            <h3 class="pane-subtitle">04 / Lifestyle & Environmental Exposure</h3>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label class="micro-label">DAILY UV EXPOSURE</label>
+                                    <select class="form-select" id="field-uv">
+                                        <option value="Low (Indoor / Office)">Low (Mostly Indoors)</option>
+                                        <option value="Moderate (1-2 hrs daily)" selected>Moderate (1-2 Hours Daily)</option>
+                                        <option value="High (Outdoor / Intense Sun)">High (Direct Outdoor)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="micro-label">PRIMARY CLIMATE</label>
+                                    <select class="form-select" id="field-climate">
+                                        <option value="Humid / Tropical">Humid / Tropical</option>
+                                        <option value="Arid / Dry Air" selected>Arid / Dry Air</option>
+                                        <option value="Cold / Winter Wind">Cold / Winter Wind</option>
+                                        <option value="Temperate / Urban">Temperate / Urban</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label class="micro-label">AVERAGE STRESS LEVEL</label>
+                                    <select class="form-select" id="field-stress">
+                                        <option value="Low Stress">Low Stress</option>
+                                        <option value="Moderate Stress" selected>Moderate Stress</option>
+                                        <option value="High Cortisol / High Stress">High Cortisol / High Stress</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="micro-label">SLEEP DURATION</label>
+                                    <select class="form-select" id="field-sleep">
+                                        <option value="< 6 Hours (Sleep Deprived)">< 6 Hours</option>
+                                        <option value="6 - 7 Hours" selected>6 - 7 Hours</option>
+                                        <option value="8+ Hours (Optimal Rest)">8+ Hours</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 5: Preferences -->
+                        <div class="wizard-step-pane" id="step-pane-5">
+                            <h3 class="pane-subtitle">05 / Financial Tier & Ethos</h3>
+                            
+                            <div class="form-group">
+                                <label class="micro-label">TARGET PRICE TIER</label>
+                                <div class="options-grid grid-3" id="opt-budget">
+                                    <button type="button" class="select-card" data-value="Drugstore ($)">
+                                        <div class="card-title">Affordable ($)</div>
+                                        <div class="card-desc">Mass drugstore ($8 - $20)</div>
+                                    </button>
+                                    <button type="button" class="select-card active" data-value="Mid ($$)">
+                                        <div class="card-title">Mid-Tier ($$)</div>
+                                        <div class="card-desc">Clinical derm brands ($20 - $50)</div>
+                                    </button>
+                                    <button type="button" class="select-card" data-value="Luxury ($$$)">
+                                        <div class="card-title">Luxury ($$$)</div>
+                                        <div class="card-desc">Medical grade formulations ($50+)</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="micro-label">FORMULATION PREFERENCES</label>
+                                <div class="chip-selection-grid" id="opt-ethos">
+                                    <button type="button" class="chip-toggle active" data-value="Fragrance-Free">Fragrance-Free</button>
+                                    <button type="button" class="chip-toggle active" data-value="Cruelty-Free">Cruelty-Free</button>
+                                    <button type="button" class="chip-toggle" data-value="Vegan">100% Vegan</button>
+                                    <button type="button" class="chip-toggle" data-value="Non-Comedogenic">Non-Comedogenic</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stepper Controls -->
+                        <div class="wizard-controls">
+                            <button type="button" class="btn-outline" id="wizard-prev-btn" disabled>Previous</button>
+                            <div class="control-space"></div>
+                            <button type="button" class="btn-dark" id="wizard-next-btn">Next Step</button>
+                            <button type="button" class="btn-olive hidden" id="wizard-submit-btn">Generate Diagnostic Profile</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- MODULE 2: AI DIAGNOSTIC DASHBOARD & SKIN PROFILE SUMMARY -->
+            <section class="tab-pane" id="tab-dashboard">
+                <div class="dashboard-grid">
+                    <!-- Hero Profile Summary -->
+                    <div class="module-card dashboard-hero-card">
+                        <div class="hero-top-row">
+                            <span class="micro-kicker">DERMATOLOGICAL EVALUATION • MODULE 02</span>
+                            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                                <button class="btn-outline-sm" id="edit-diagnosis-trigger">Edit Diagnostic Intake</button>
+                                <button class="btn-dark-pill" onclick="window.switchTab('tab-routine')">Open Generated Routine →</button>
+                            </div>
+                        </div>
+                        <h2 class="editorial-headline" id="dashboard-ai-summary">
+                            Combination Profile | Compromised / Dehydrated | Acne & Hyperpigmentation Focus
+                        </h2>
+                        <p class="editorial-body" id="dashboard-ai-body">
+                            Based on your mantle parameters, elevated TEWL risk was detected alongside mild inflammatory acne. Strategy prioritizes ceramide lipid replenishment before introducing direct cell-turnover actives.
+                        </p>
+                    </div>
+
+                    <!-- Metrics Grid -->
+                    <div class="module-card metrics-card">
+                        <span class="micro-label">PHYSIOLOGICAL BARRIER METRICS</span>
+                        <div class="metrics-grid">
+                            <div class="metric-tile">
+                                <div class="tile-header">
+                                    <span>Hydration Index</span>
+                                    <span class="metric-val" id="val-hydration">58%</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill amber" id="bar-hydration" style="width: 58%;"></div></div>
+                                <div class="tile-note">Sub-optimal moisture retention.</div>
+                            </div>
+                            <div class="metric-tile">
+                                <div class="tile-header">
+                                    <span>Sensitivity Threshold</span>
+                                    <span class="metric-val" id="val-sensitivity">Moderate</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill sage" id="bar-sensitivity" style="width: 65%;"></div></div>
+                                <div class="tile-note">Buffer high-concentration acids.</div>
+                            </div>
+                            <div class="metric-tile">
+                                <div class="tile-header">
+                                    <span>Phototype UV Risk</span>
+                                    <span class="metric-val" id="val-phototype">Type III Risk</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill brick" id="bar-phototype" style="width: 72%;"></div></div>
+                                <div class="tile-note">Broad spectrum SPF 50 required.</div>
+                            </div>
+                            <div class="metric-tile">
+                                <div class="tile-header">
+                                    <span>Barrier Resilience</span>
+                                    <span class="metric-val" id="val-resilience">64 / 100</span>
+                                </div>
+                                <div class="meter-bar"><div class="meter-fill olive" id="bar-resilience" style="width: 64%;"></div></div>
+                                <div class="tile-note">Requires 3:1:1 biomimetic lipids.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clinical Action Requirements -->
+                    <div class="module-card needs-card">
+                        <span class="micro-label">CLINICAL FORMULATION DIRECTIVES</span>
+                        <ul class="editorial-needs-list" id="dashboard-needs-list">
+                            <li><i data-lucide="check-circle-2"></i> <strong>Lipid Mantle Restoration:</strong> Incorporate biomimetic ceramides and phytosphingosine to halt TEWL.</li>
+                            <li><i data-lucide="check-circle-2"></i> <strong>Tyrosinase Inhibition:</strong> Use non-irritating 5% Niacinamide + Tranexamic Acid to address hyperpigmentation safely.</li>
+                            <li><i data-lucide="check-circle-2"></i> <strong>Follicular Unclogging:</strong> Encapsulated 2% Salicylic Acid (BHA) 2x weekly to clear comedones without stripping.</li>
+                            <li><i data-lucide="check-circle-2"></i> <strong>Photoprotection Directive:</strong> Non-comedogenic broad-spectrum mineral/hybrid SPF 50+ with Antioxidant Ferulic Acid.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 3: ROUTINE BUILDER -->
+            <section class="tab-pane" id="tab-routine">
+                <div class="module-card routine-container">
+                    <div class="routine-header">
+                        <div>
+                            <span class="micro-kicker">APPLICATION SEQUENCING • MODULE 03</span>
+                            <h2 class="editorial-title">Curated AM & PM Skincare <em>Routine</em></h2>
+                            <p class="editorial-subtitle">Dermatologist-sequenced formulations optimized for pH stability and lipid compatibility.</p>
+                        </div>
+                        
+                        <!-- Minimal Segmented Control -->
+                        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                            <div class="segmented-control">
+                                <button class="seg-btn active" id="btn-view-am">AM Routine</button>
+                                <button class="seg-btn" id="btn-view-pm">PM Routine</button>
+                                <button class="seg-btn" id="btn-view-cycling">Skin Cycling</button>
+                            </div>
+                            <button class="btn-outline-sm" id="btn-regenerate-routine" title="Re-run routine generator from your current diagnostic profile">
+                                <i data-lucide="refresh-cw"></i> Regenerate
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Routine Stack View -->
+                    <div class="routine-stack-view" id="routine-cards-wrapper">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Skin Cycling View -->
+                    <div class="cycling-calendar-view hidden" id="cycling-calendar-wrapper">
+                        <h3 class="pane-subtitle">4-Night Skin Cycling Protocol</h3>
+                        <p class="editorial-subtitle" style="margin-bottom: 24px;">Prevents barrier collapse by cycling potent active treatment nights with mandatory recovery windows.</p>
+
+                        <div class="cycling-grid">
+                            <div class="cycling-card night-1">
+                                <span class="cycling-num">NIGHT 01</span>
+                                <h4>Exfoliation Night</h4>
+                                <p class="card-active-text">Chemical Exfoliant (2% BHA Salicylic Acid)</p>
+                                <span class="cycling-goal">Goal: Dissolve pore sebum & unstick dead cells.</span>
+                            </div>
+
+                            <div class="cycling-card night-2">
+                                <span class="cycling-num">NIGHT 02</span>
+                                <h4>Retinoid Night</h4>
+                                <p class="card-active-text">Encapsulated Retinol (0.3%)</p>
+                                <span class="cycling-goal">Goal: Stimulate cellular turnover & collagen.</span>
+                            </div>
+
+                            <div class="cycling-card night-3">
+                                <span class="cycling-num">NIGHT 03</span>
+                                <h4>Recovery Night #1</h4>
+                                <p class="card-active-text">Gentle Cleanser + Hyaluronic Acid + Ceramide Cream</p>
+                                <span class="cycling-goal">Goal: Deep hydration & lipid mantle repair.</span>
+                            </div>
+
+                            <div class="cycling-card night-4">
+                                <span class="cycling-num">NIGHT 04</span>
+                                <h4>Recovery Night #2</h4>
+                                <p class="card-active-text">Barrier Balm (Squalane & Panthenol 5%)</p>
+                                <span class="cycling-goal">Goal: Lock in moisture & soothe reactivity.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 4: INGREDIENT CONFLICT CHECKER -->
+            <section class="tab-pane" id="tab-conflicts">
+                <div class="module-card conflicts-container">
+                    <div class="section-title-box">
+                        <span class="micro-kicker">CHEMICAL COMPATIBILITY • MODULE 04</span>
+                        <h2 class="editorial-title">Ingredient Conflict & Synergy <em>Matrix</em></h2>
+                        <p class="editorial-subtitle">Evaluate active ingredients side-by-side to detect pH collisions, chemical inactivation, or safe synergies.</p>
+                    </div>
+
+                    <!-- Split Bench -->
+                    <div class="checker-input-grid">
+                        <div class="ingredient-select-box">
+                            <label class="micro-label">INGREDIENT / FORMULA A</label>
+                            <select class="form-select" id="select-ing-a">
+                                <option value="Retinol (Vitamin A)">Retinol / Retinoids</option>
+                                <option value="Pure Vitamin C (L-Ascorbic Acid)" selected>Pure Vitamin C (L-Ascorbic Acid)</option>
+                                <option value="Salicylic Acid (BHA)">Salicylic Acid (BHA)</option>
+                                <option value="Glycolic Acid (AHA)">Glycolic Acid (AHA)</option>
+                                <option value="Copper Peptides (GHK-Cu)">Copper Peptides (GHK-Cu)</option>
+                                <option value="Benzoyl Peroxide">Benzoyl Peroxide</option>
+                                <option value="Niacinamide (Vitamin B3)">Niacinamide (Vitamin B3)</option>
+                                <option value="Hyaluronic Acid">Hyaluronic Acid</option>
+                                <option value="Ceramides & Lipids">Ceramides & Lipids</option>
+                                <option value="Ferulic Acid & Vitamin E">Ferulic Acid & Vitamin E</option>
+                                <option value="Azelaic Acid 15%">Azelaic Acid 15%</option>
+                            </select>
+                        </div>
+
+                        <div class="vs-divider">vs</div>
+
+                        <div class="ingredient-select-box">
+                            <label class="micro-label">INGREDIENT / FORMULA B</label>
+                            <select class="form-select" id="select-ing-b">
+                                <option value="Retinol (Vitamin A)">Retinol / Retinoids</option>
+                                <option value="Pure Vitamin C (L-Ascorbic Acid)">Pure Vitamin C (L-Ascorbic Acid)</option>
+                                <option value="Salicylic Acid (BHA)">Salicylic Acid (BHA)</option>
+                                <option value="Glycolic Acid (AHA)">Glycolic Acid (AHA)</option>
+                                <option value="Copper Peptides (GHK-Cu)">Copper Peptides (GHK-Cu)</option>
+                                <option value="Benzoyl Peroxide">Benzoyl Peroxide</option>
+                                <option value="Niacinamide (Vitamin B3)">Niacinamide (Vitamin B3)</option>
+                                <option value="Hyaluronic Acid">Hyaluronic Acid</option>
+                                <option value="Ceramides & Lipids">Ceramides & Lipids</option>
+                                <option value="Ferulic Acid & Vitamin E" selected>Ferulic Acid & Vitamin E</option>
+                                <option value="Azelaic Acid 15%">Azelaic Acid 15%</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Result Callout Ribbon -->
+                    <div class="compatibility-result-card green-synergy" id="conflict-result-card">
+                        <div class="result-status-header">
+                            <span class="status-badge-chip sage" id="conflict-badge">
+                                <i data-lucide="sparkles"></i> SAFE SYNERGY (Gold Standard)
+                            </span>
+                            <span class="confidence-score" id="conflict-score">Score: 98/100 Efficacy</span>
+                        </div>
+                        <h3 class="result-title" id="conflict-title">Vitamin C + Ferulic Acid & Vitamin E</h3>
+                        <p class="result-body" id="conflict-desc">
+                            Ferulic Acid stabilizes L-Ascorbic Acid and doubles its antioxidant potency against UV-induced free radical damage. Clinically proven synergy.
+                        </p>
+                        <div class="timing-recommendation" id="conflict-timing">
+                            <strong>Timing Protocol:</strong> Safe to apply together in the same AM step prior to sunscreen.
+                        </div>
+                    </div>
+
+                    <!-- Presets -->
+                    <div class="preset-conflicts-block">
+                        <span class="micro-label">COMMON CLINICAL PAIRS</span>
+                        <div class="preset-chips">
+                            <button class="btn-preset-chip" onclick="window.setConflictPair('Retinol (Vitamin A)', 'Glycolic Acid (AHA)')">Retinol + Glycolic (AHA)</button>
+                            <button class="btn-preset-chip" onclick="window.setConflictPair('Retinol (Vitamin A)', 'Salicylic Acid (BHA)')">Retinol + Salicylic (BHA)</button>
+                            <button class="btn-preset-chip" onclick="window.setConflictPair('Pure Vitamin C (L-Ascorbic Acid)', 'Copper Peptides (GHK-Cu)')">Vitamin C + Copper Peptides</button>
+                            <button class="btn-preset-chip" onclick="window.setConflictPair('Pure Vitamin C (L-Ascorbic Acid)', 'Benzoyl Peroxide')">Vitamin C + Benzoyl Peroxide</button>
+                            <button class="btn-preset-chip" onclick="window.setConflictPair('Niacinamide (Vitamin B3)', 'Hyaluronic Acid')">Niacinamide + Hyaluronic Acid</button>
+                            <button class="btn-preset-chip" onclick="window.setConflictPair('Niacinamide (Vitamin B3)', 'Ceramides & Lipids')">Niacinamide + Ceramides</button>
+                        </div>
+                    </div>
+
+                    <!-- Live Active Routine Audit -->
+                    <div class="routine-audit-panel" id="routine-conflict-audit-box">
+                        <!-- Dynamically rendered by SkinWiseEngine.auditRoutineConflicts -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 5: INCI DECODER -->
+            <section class="tab-pane" id="tab-inci">
+                <div class="module-card inci-container">
+                    <div class="section-title-box">
+                        <span class="micro-kicker">FORMULATION DECODER • MODULE 05</span>
+                        <h2 class="editorial-title">INCI Ingredient List <em>Analyzer</em></h2>
+                        <p class="editorial-subtitle">Paste any cosmetic INCI ingredient list or select a preset to decode comedogenicity, barrier lipids, and allergens.</p>
+                    </div>
+
+                    <div class="inci-input-wrap">
+                        <label class="micro-label">RAW INCI INGREDIENT LIST</label>
+                        <textarea class="form-textarea" id="inci-text-input" rows="4" placeholder="Paste ingredients here (e.g., Water, Niacinamide, Glycerin, Salicylic Acid, Ceramide NP, Parfum...)"></textarea>
+                        
+                        <div class="inci-action-bar">
+                            <button class="btn-dark" id="btn-parse-inci">Decode INCI Formulation</button>
+                            <span class="inci-or-divider">or select sample:</span>
+                            <button class="btn-outline-sm" onclick="window.loadPresetINCI('comedogenic')">Test Comedogenic + Parfum</button>
+                            <button class="btn-outline-sm" onclick="window.loadPresetINCI('cerave')">CeraVe Hydrating</button>
+                            <button class="btn-outline-sm" onclick="window.loadPresetINCI('paulas')">Paula's 2% BHA</button>
+                            <button class="btn-outline-sm" onclick="window.loadPresetINCI('ordinary')">The Ordinary Niacinamide</button>
+                        </div>
+                    </div>
+
+                    <!-- Verdict Summary Banner -->
+                    <div class="inci-verdict-banner hidden" id="inci-verdict-banner">
+                        <!-- Dynamically rendered -->
+                    </div>
+
+                    <!-- Results Grid -->
+                    <div class="inci-results-grid hidden" id="inci-results-wrapper">
+                        <div class="inci-cat-card comedogenic">
+                            <h4><i data-lucide="shield-alert"></i> Comedogenic Flags (Rating 3–5)</h4>
+                            <div class="ing-tags-list" id="cat-comedogenic-tags"></div>
+                        </div>
+
+                        <div class="inci-cat-card risks">
+                            <h4><i data-lucide="alert-circle"></i> Allergen & Fragrance Alerts</h4>
+                            <div class="ing-tags-list" id="cat-risks-tags"></div>
+                        </div>
+
+                        <div class="inci-cat-card actives">
+                            <h4><i data-lucide="zap"></i> Beneficial Actives & Exfoliants</h4>
+                            <div class="ing-tags-list" id="cat-actives-tags"></div>
+                        </div>
+
+                        <div class="inci-cat-card barrier">
+                            <h4><i data-lucide="shield"></i> Barrier Repair & Lipids</h4>
+                            <div class="ing-tags-list" id="cat-barrier-tags"></div>
+                        </div>
+
+                        <div class="inci-cat-card humectants">
+                            <h4><i data-lucide="droplets"></i> Humectants & Hydrators</h4>
+                            <div class="ing-tags-list" id="cat-humectants-tags"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 6: PRODUCT MATCH CATALOG -->
+            <section class="tab-pane" id="tab-catalog">
+                <div class="module-card catalog-container">
+                    <div class="section-title-box">
+                        <span class="micro-kicker">MATCH CATALOG • MODULE 06</span>
+                        <h2 class="editorial-title">Personalized Product <em>Match Catalog</em></h2>
+                        <p class="editorial-subtitle">Explore formulas matched to your baseline profile parameters.</p>
+                    </div>
+
+                    <!-- Filter Control Bar -->
+                    <div class="catalog-filter-bar">
+                        <div class="filter-search-box">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="catalog-search-input" class="form-input" placeholder="Search by product name or active ingredient (e.g. Ceramide, BHA)...">
+                        </div>
+
+                        <div class="filter-chips-row">
+                            <span class="micro-label" style="margin-right: 4px;">PRICE:</span>
+                            <button class="filter-chip active" data-filter-budget="all">All</button>
+                            <button class="filter-chip" data-filter-budget="Drugstore ($)">$ Affordable</button>
+                            <button class="filter-chip" data-filter-budget="Mid ($$)">$$ Mid-Tier</button>
+                            <button class="filter-chip" data-filter-budget="Luxury ($$$)">$$$ Luxury</button>
+
+                            <span class="filter-divider">|</span>
+                            <span class="micro-label" style="margin-right: 4px;">FORM:</span>
+                            <button class="filter-chip active" data-filter-texture="all">All</button>
+                            <button class="filter-chip" data-filter-texture="Cleanser">Cleanser</button>
+                            <button class="filter-chip" data-filter-texture="Serum">Serum</button>
+                            <button class="filter-chip" data-filter-texture="Moisturizer">Moisturizer</button>
+                            <button class="filter-chip" data-filter-texture="SPF">SPF</button>
+                        </div>
+                    </div>
+
+                    <div class="catalog-products-grid" id="catalog-grid-wrapper">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 7: PROGRESS TRACKER & SKIN JOURNAL -->
+            <section class="tab-pane" id="tab-journal">
+                <div class="module-card journal-container">
+                    <div class="section-title-box">
+                        <span class="micro-kicker">PROGRESS TRACKER • MODULE 07</span>
+                        <h2 class="editorial-title">Skin Recovery & Efficacy <em>Journal</em></h2>
+                        <p class="editorial-subtitle">Track weekly skin metrics and plot barrier hydration curves over time.</p>
+                    </div>
+
+                    <div class="journal-layout-grid">
+                        <div class="journal-form-card">
+                            <span class="micro-label" style="margin-bottom: 16px; display: block;">ADD WEEKLY LOG ENTRY</span>
+                            
+                            <div class="form-group">
+                                <label class="micro-label">TIMELINE WEEK</label>
+                                <select class="form-select" id="journal-week-select">
+                                    <option value="Week 1">Week 1 (Baseline)</option>
+                                    <option value="Week 2">Week 2</option>
+                                    <option value="Week 3">Week 3</option>
+                                    <option value="Week 4">Week 4</option>
+                                    <option value="Week 5" selected>Week 5 (Current)</option>
+                                    <option value="Week 6">Week 6</option>
+                                    <option value="Week 7">Week 7</option>
+                                    <option value="Week 8">Week 8</option>
+                                </select>
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <span>Active Breakouts (0 - 10)</span>
+                                    <span class="slider-val-badge" id="val-slider-breakout">2</span>
+                                </div>
+                                <input type="range" min="0" max="10" value="2" class="range-slider" id="slider-breakouts">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <span>Redness / Flushing (0 - 10)</span>
+                                    <span class="slider-val-badge" id="val-slider-redness">3</span>
+                                </div>
+                                <input type="range" min="0" max="10" value="3" class="range-slider" id="slider-redness">
+                            </div>
+
+                            <div class="slider-group">
+                                <div class="slider-header">
+                                    <span>Hydration Score (0 - 10)</span>
+                                    <span class="slider-val-badge" id="val-slider-dryness">8</span>
+                                </div>
+                                <input type="range" min="0" max="10" value="8" class="range-slider" id="slider-dryness">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="micro-label">CLINICAL OBSERVATIONS</label>
+                                <textarea class="form-textarea" id="journal-notes" rows="3" placeholder="e.g., Skin feeling softer; no sting after applying Vitamin C serum..."></textarea>
+                            </div>
+
+                            <button class="btn-dark" id="btn-save-journal">Save Journal Entry</button>
+                        </div>
+
+                        <div class="journal-analytics-card">
+                            <span class="micro-label" style="margin-bottom: 16px; display: block;">BARRIER HYDRATION & RECOVERY CURVE</span>
+                            <div class="chart-wrapper">
+                                <canvas id="skin-progress-chart" height="220"></canvas>
+                            </div>
+
+                            <div class="journal-history-list" id="journal-logs-history">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 8: PANTRY SHELF -->
+            <section class="tab-pane" id="tab-shelf">
+                <div class="module-card shelf-container">
+                    <div class="section-title-box">
+                        <span class="micro-kicker">PANTRY MANAGEMENT • MODULE 08</span>
+                        <h2 class="editorial-title">Cosmetic Shelf & PAO <em>Tracker</em></h2>
+                        <p class="editorial-subtitle">Monitor Period-After-Opening (PAO) countdowns to avoid oxidized or degraded formulas.</p>
+                    </div>
+
+                    <div class="shelf-controls-bar">
+                        <button class="btn-dark" id="btn-add-pantry-modal">+ Add Product to Shelf</button>
+                        <div class="shelf-stats-summary">
+                            <span>Total Owned: <strong id="shelf-count-total">4</strong></span>
+                            <span>Expiring Soon: <strong class="text-amber" id="shelf-count-expiring">1</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="shelf-items-grid" id="shelf-items-wrapper">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODULE 9: LIVE DERMATOLOGIST CONSULTATION (TELEHEALTH) -->
+            <section class="tab-pane" id="tab-telehealth">
+                <div class="module-card telehealth-suite-card">
+                    
+                    <!-- Global Header & Stage Nav -->
+                    <div class="telehealth-header-row">
+                        <div class="telehealth-titles-box">
+                            <div class="telehealth-badge-row">
+                                <span class="micro-kicker">MODULE 09 • TELEHEALTH & CLINICAL DERMATOLOGY</span>
+                                <span class="hipaa-pill"><i data-lucide="shield-check"></i> HIPAA / GDPR Encrypted Suite</span>
+                                <span class="license-pill"><i data-lucide="check-circle"></i> US/EU Board-Certified MDs</span>
+                            </div>
+                            <h2 class="editorial-title">Live Dermatologist <em>Consultation</em></h2>
+                            <p class="editorial-subtitle">Connect via encrypted 1080p WebRTC stream with licensed dermatologists. Review microscopic barrier scans, resolve active ingredient clashes, and receive official digital prescriptions.</p>
+                        </div>
+                        
+                        <!-- 3-Stage Progress Nav Tabs -->
+                        <div class="telehealth-stage-tabs">
+                            <button class="stage-tab-btn active" id="stage-btn-1" onclick="window.switchTelehealthStage('stage-directory')">
+                                <span class="st-num">01</span> Directory & Intake
+                            </button>
+                            <button class="stage-tab-btn" id="stage-btn-2" onclick="window.switchTelehealthStage('stage-room')">
+                                <span class="st-num">02</span> Live Video Suite <span class="tab-live-beacon"></span>
+                            </button>
+                            <button class="stage-tab-btn" id="stage-btn-3" onclick="window.switchTelehealthStage('stage-prescription')">
+                                <span class="st-num">03</span> Digital Rx Plan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ============================================================== -->
+                    <!-- STAGE 1: CLINICAL DIRECTORY, CALENDAR & INTAKE                -->
+                    <!-- ============================================================== -->
+                    <div class="telehealth-stage-view active" id="view-telehealth-stage-1">
+                        
+                        <!-- Urgent Flare-Up Instant Consult Banner -->
+                        <div class="urgent-flare-banner">
+                            <div class="urgent-banner-left">
+                                <span class="urgent-beacon-pulse"></span>
+                                <div>
+                                    <div class="urgent-title-line">
+                                        <strong>Express Doctor-On-Duty Available Now</strong>
+                                        <span class="wait-pill">Estimated Wait: ~2 Minutes</span>
+                                    </div>
+                                    <p class="urgent-desc">Experiencing severe chemical stinging, sudden allergic flare-up, or suspected perioral dermatitis? Connect instantly without scheduled appointment.</p>
+                                </div>
+                            </div>
+                            <button class="btn-urgent-instant" onclick="window.startLiveConsultation(true)">
+                                <i data-lucide="zap"></i> Instant Call With On-Duty MD ↗
+                            </button>
+                        </div>
+
+                        <!-- Doctor Profiles Grid (3 Dermatologists) -->
+                        <div class="directory-section-hdr">
+                            <span class="micro-label">SELECT BOARD-CERTIFIED DERMATOLOGIST</span>
+                            <span class="directory-meta-count">3 Specialists Active Online</span>
+                        </div>
+
+                        <div class="doctors-grid">
+                            <!-- Doctor 1: Dr. Evelyn Vance -->
+                            <div class="doctor-card selected" id="doc-card-vance" onclick="window.selectDoctor('vance')">
+                                <div class="doc-card-top">
+                                    <div class="doc-avatar-wrap">
+                                        <img src="assets/dr_evelyn_vance.jpg" alt="Dr. Evelyn Vance, MD" class="doc-avatar-img">
+                                        <span class="doc-online-dot" title="Online in Studio"></span>
+                                    </div>
+                                    <div class="doc-header-info">
+                                        <div class="doc-license-strip">
+                                            <span class="license-tag">MD, FAAD • Johns Hopkins</span>
+                                            <span class="rating-tag"><i data-lucide="star"></i> 4.98 (584 reviews)</span>
+                                        </div>
+                                        <h3 class="doc-name">Dr. Evelyn Vance, MD</h3>
+                                        <p class="doc-title">Senior Dermatopathologist • 14 Years Exp.</p>
+                                    </div>
+                                </div>
+                                <p class="doc-bio">Specializing in cellular stratum corneum barrier repair, neurogenic rosacea, and active acid chemical over-exfoliation protocols.</p>
+                                <div class="doc-spec-chips">
+                                    <span class="spec-chip">Barrier Restoration</span>
+                                    <span class="spec-chip">Neurogenic Rosacea</span>
+                                    <span class="spec-chip">Acid Clashes</span>
+                                    <span class="spec-chip">Eczema Flares</span>
+                                </div>
+                                <div class="doc-card-footer">
+                                    <div class="doc-fee-box">
+                                        <span class="fee-amount">$55.00</span>
+                                        <span class="fee-unit">/ 20 min virtual suite</span>
+                                    </div>
+                                    <button class="btn-select-doc active">Selected Specialist ✓</button>
+                                </div>
+                            </div>
+
+                            <!-- Doctor 2: Dr. Julian Thorne -->
+                            <div class="doctor-card" id="doc-card-thorne" onclick="window.selectDoctor('thorne')">
+                                <div class="doc-card-top">
+                                    <div class="doc-avatar-wrap">
+                                        <img src="assets/dr_julian_thorne.jpg" alt="Dr. Julian Thorne, MD" class="doc-avatar-img">
+                                        <span class="doc-online-dot"></span>
+                                    </div>
+                                    <div class="doc-header-info">
+                                        <div class="doc-license-strip">
+                                            <span class="license-tag">MD • Harvard Medical Faculty</span>
+                                            <span class="rating-tag"><i data-lucide="star"></i> 4.95 (412 reviews)</span>
+                                        </div>
+                                        <h3 class="doc-name">Dr. Julian Thorne, MD</h3>
+                                        <p class="doc-title">Clinical Aesthetic Dermatologist • 11 Years Exp.</p>
+                                    </div>
+                                </div>
+                                <p class="doc-bio">Focusing on adult hormonal acne, retinoid purging management, micro-peel rehabilitation, and non-comedogenic lipid formulation.</p>
+                                <div class="doc-spec-chips">
+                                    <span class="spec-chip">Hormonal Acne</span>
+                                    <span class="spec-chip">Retinoid Purging</span>
+                                    <span class="spec-chip">Comedone Clearance</span>
+                                    <span class="spec-chip">Sebum Regulation</span>
+                                </div>
+                                <div class="doc-card-footer">
+                                    <div class="doc-fee-box">
+                                        <span class="fee-amount">$45.00</span>
+                                        <span class="fee-unit">/ 20 min virtual suite</span>
+                                    </div>
+                                    <button class="btn-select-doc">Select Specialist</button>
+                                </div>
+                            </div>
+
+                            <!-- Doctor 3: Dr. Maya Lin-Sloan -->
+                            <div class="doctor-card" id="doc-card-lin" onclick="window.selectDoctor('lin')">
+                                <div class="doc-card-top">
+                                    <div class="doc-avatar-wrap">
+                                        <img src="assets/dr_maya_lin.jpg" alt="Dr. Maya Lin-Sloan, MD, PhD" class="doc-avatar-img">
+                                        <span class="doc-online-dot"></span>
+                                    </div>
+                                    <div class="doc-header-info">
+                                        <div class="doc-license-strip">
+                                            <span class="license-tag">MD, PhD • Stanford Photobiology</span>
+                                            <span class="rating-tag"><i data-lucide="star"></i> 4.99 (729 reviews)</span>
+                                        </div>
+                                        <h3 class="doc-name">Dr. Maya Lin-Sloan, MD</h3>
+                                        <p class="doc-title">Photobiology & Pigmentary Specialist • 16 Years Exp.</p>
+                                    </div>
+                                </div>
+                                <p class="doc-bio">Expert in stubborn epidermal melasma, post-inflammatory hyperpigmentation (PIH), and clinical INCI contact allergen diagnostics.</p>
+                                <div class="doc-spec-chips">
+                                    <span class="spec-chip">Melasma & PIH</span>
+                                    <span class="spec-chip">INCI Allergens</span>
+                                    <span class="spec-chip">Contact Dermatitis</span>
+                                    <span class="spec-chip">Sun Damage</span>
+                                </div>
+                                <div class="doc-card-footer">
+                                    <div class="doc-fee-box">
+                                        <span class="fee-amount">$60.00</span>
+                                        <span class="fee-unit">/ 20 min virtual suite</span>
+                                    </div>
+                                    <button class="btn-select-doc">Select Specialist</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Integrated Calendar & Time-Slot Picker -->
+                        <div class="booking-schedule-panel">
+                            <div class="schedule-panel-header">
+                                <div>
+                                    <span class="micro-label">APPOINTMENT SCHEDULE</span>
+                                    <h4 class="sub-editorial-title">Select Consultation Date & Time Slot</h4>
+                                </div>
+                                <span class="tz-pill"><i data-lucide="clock"></i> Local Time: <span id="telehealth-current-time">EST (GMT-4)</span></span>
+                            </div>
+
+                            <!-- Interactive Date Strip -->
+                            <div class="date-strip-scroll">
+                                <div class="date-slot-pill active" onclick="window.selectDate('Wed, Oct 14', this)">
+                                    <span class="dsp-day">TODAY</span>
+                                    <span class="dsp-num">14</span>
+                                    <span class="dsp-month">OCT</span>
+                                    <span class="dsp-slots-count">8 Slots Open</span>
+                                </div>
+                                <div class="date-slot-pill" onclick="window.selectDate('Thu, Oct 15', this)">
+                                    <span class="dsp-day">THU</span>
+                                    <span class="dsp-num">15</span>
+                                    <span class="dsp-month">OCT</span>
+                                    <span class="dsp-slots-count">12 Slots Open</span>
+                                </div>
+                                <div class="date-slot-pill" onclick="window.selectDate('Fri, Oct 16', this)">
+                                    <span class="dsp-day">FRI</span>
+                                    <span class="dsp-num">16</span>
+                                    <span class="dsp-month">OCT</span>
+                                    <span class="dsp-slots-count">9 Slots Open</span>
+                                </div>
+                                <div class="date-slot-pill" onclick="window.selectDate('Sat, Oct 17', this)">
+                                    <span class="dsp-day">SAT</span>
+                                    <span class="dsp-num">17</span>
+                                    <span class="dsp-month">OCT</span>
+                                    <span class="dsp-slots-count">5 Slots Open</span>
+                                </div>
+                                <div class="date-slot-pill" onclick="window.selectDate('Mon, Oct 19', this)">
+                                    <span class="dsp-day">MON</span>
+                                    <span class="dsp-num">19</span>
+                                    <span class="dsp-month">OCT</span>
+                                    <span class="dsp-slots-count">14 Slots Open</span>
+                                </div>
+                            </div>
+
+                            <!-- Grouped Time Slots (Morning, Afternoon, Evening) -->
+                            <div class="time-slots-grid-grouped">
+                                <div class="slot-group">
+                                    <span class="slot-group-title"><i data-lucide="sun"></i> MORNING</span>
+                                    <div class="slots-pill-group">
+                                        <button class="time-slot-btn" onclick="window.selectTimeSlot('09:15 AM', this)">09:15 AM</button>
+                                        <button class="time-slot-btn" onclick="window.selectTimeSlot('10:30 AM', this)">10:30 AM</button>
+                                        <button class="time-slot-btn" onclick="window.selectTimeSlot('11:45 AM', this)">11:45 AM</button>
+                                    </div>
+                                </div>
+                                <div class="slot-group">
+                                    <span class="slot-group-title"><i data-lucide="sparkles"></i> AFTERNOON</span>
+                                    <div class="slots-pill-group">
+                                        <button class="time-slot-btn" onclick="window.selectTimeSlot('01:30 PM', this)">01:30 PM</button>
+                                        <button class="time-slot-btn" onclick="window.selectTimeSlot('02:45 PM', this)">02:45 PM</button>
+                                        <button class="time-slot-btn active" onclick="window.selectTimeSlot('03:30 PM', this)">03:30 PM (Selected)</button>
+                                        <button class="time-slot-btn" onclick="window.selectTimeSlot('04:15 PM', this)">04:15 PM</button>
+                                    </div>
+                                </div>
+                                <div class="slot-group">
+                                    <span class="slot-group-title"><i data-lucide="moon"></i> EVENING</span>
+                                    <div class="slots-pill-group">
+                                        <button class="time-slot-btn" onclick="window.selectTimeSlot('05:30 PM', this)">05:30 PM</button>
+                                        <button class="time-slot-btn" onclick="window.selectTimeSlot('06:15 PM', this)">06:15 PM</button>
+                                        <button class="time-slot-btn" onclick="window.selectTimeSlot('07:00 PM', this)">07:00 PM</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pre-Consultation Intake Form -->
+                        <div class="preconsult-intake-card">
+                            <div class="intake-card-hdr">
+                                <div>
+                                    <span class="micro-label">PRE-CONSULTATION CLINICAL INTAKE</span>
+                                    <h4 class="sub-editorial-title">Patient Diagnostic Dossier & Flare-Up Photos</h4>
+                                </div>
+                                <span class="auto-sync-badge"><i data-lucide="check-circle"></i> Synced with SkinWise Engine</span>
+                            </div>
+
+                            <!-- Auto-Attached Diagnostic Profile Preview -->
+                            <div class="auto-attached-profile-dossier" id="telehealth-intake-dossier">
+                                <div class="dossier-pill-item">
+                                    <span class="dp-lbl">Skin Type</span>
+                                    <strong class="dp-val" id="dossier-skin-type">Combination</strong>
+                                </div>
+                                <div class="dossier-pill-item">
+                                    <span class="dp-lbl">Barrier Health</span>
+                                    <strong class="dp-val text-amber" id="dossier-barrier">Compromised / Dehydrated</strong>
+                                </div>
+                                <div class="dossier-pill-item">
+                                    <span class="dp-lbl">Sensitivity</span>
+                                    <strong class="dp-val" id="dossier-sens">Moderate</strong>
+                                </div>
+                                <div class="dossier-pill-item">
+                                    <span class="dp-lbl">Active Allergies</span>
+                                    <strong class="dp-val" id="dossier-allergies">Fragrance, Essential Oils</strong>
+                                </div>
+                                <div class="dossier-pill-item clash-alert">
+                                    <span class="dp-lbl">Detected Routine Clash</span>
+                                    <strong class="dp-val text-red"><i data-lucide="alert-triangle"></i> Retinol 0.3% + Glycolic Acid</strong>
+                                </div>
+                            </div>
+
+                            <!-- Zone Photo Upload Dropzones (1-3 High-Res Photos) -->
+                            <div class="intake-upload-section">
+                                <label class="micro-label">HIGH-RESOLUTION ZONE PHOTOS (OPTIONAL BUT RECOMMENDED)</label>
+                                <p class="input-helper-text">Attach up to 3 natural light photos for close microscopic inspection during the consultation.</p>
+                                
+                                <div class="zone-dropzone-row">
+                                    <!-- Zone 1 -->
+                                    <div class="zone-upload-box" id="zone-box-1">
+                                        <input type="file" id="zone-input-1" accept="image/*" class="zone-file-input" onchange="window.handleZonePhotoUpload(1, this)">
+                                        <div class="zone-empty-state" onclick="document.getElementById('zone-input-1').click()">
+                                            <i data-lucide="camera"></i>
+                                            <strong>Zone 01: Right Cheek / Malar</strong>
+                                            <span>Click to attach photo</span>
+                                        </div>
+                                        <div class="zone-preview-state hidden" id="zone-prev-1">
+                                            <img src="" id="zone-img-1" alt="Zone 1 Preview">
+                                            <button class="btn-remove-zone" onclick="window.removeZonePhoto(1, event)"><i data-lucide="x"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Zone 2 -->
+                                    <div class="zone-upload-box" id="zone-box-2">
+                                        <input type="file" id="zone-input-2" accept="image/*" class="zone-file-input" onchange="window.handleZonePhotoUpload(2, this)">
+                                        <div class="zone-empty-state" onclick="document.getElementById('zone-input-2').click()">
+                                            <i data-lucide="camera"></i>
+                                            <strong>Zone 02: Forehead / T-Zone</strong>
+                                            <span>Click to attach photo</span>
+                                        </div>
+                                        <div class="zone-preview-state hidden" id="zone-prev-2">
+                                            <img src="" id="zone-img-2" alt="Zone 2 Preview">
+                                            <button class="btn-remove-zone" onclick="window.removeZonePhoto(2, event)"><i data-lucide="x"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Zone 3 -->
+                                    <div class="zone-upload-box" id="zone-box-3">
+                                        <input type="file" id="zone-input-3" accept="image/*" class="zone-file-input" onchange="window.handleZonePhotoUpload(3, this)">
+                                        <div class="zone-empty-state" onclick="document.getElementById('zone-input-3').click()">
+                                            <i data-lucide="camera"></i>
+                                            <strong>Zone 03: Primary Stinging Zone</strong>
+                                            <span>Click to attach photo</span>
+                                        </div>
+                                        <div class="zone-preview-state hidden" id="zone-prev-3">
+                                            <img src="" id="zone-img-3" alt="Zone 3 Preview">
+                                            <button class="btn-remove-zone" onclick="window.removeZonePhoto(3, event)"><i data-lucide="x"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Chief Complaint Text Field -->
+                            <div class="form-group" style="margin-top: 24px;">
+                                <label class="micro-label">PRIMARY CHIEF COMPLAINT / SYMPTOMS</label>
+                                <textarea id="telehealth-complaint-input" class="form-textarea" rows="3" placeholder="Describe symptoms, when flare-ups started, and which products provoke stinging...">Experiencing severe burning, localized peeling, and persistent erythema across both cheeks after applying 7% Glycolic Acid followed by 0.3% Retinol 3 nights ago.</textarea>
+                                
+                                <div class="complaint-chips-row">
+                                    <span class="complaint-quick-lbl">Quick Add:</span>
+                                    <button class="chip-complaint" onclick="window.appendComplaintChip('Redness and stinging with basic moisturizer.')">+ Stinging with moisturizer</button>
+                                    <button class="chip-complaint" onclick="window.appendComplaintChip('Sudden flaking around nasolabial folds.')">+ Nasolabial flaking</button>
+                                    <button class="chip-complaint" onclick="window.appendComplaintChip('Hormonal cystic flare along jawline.')">+ Jawline cystic flare</button>
+                                </div>
+                            </div>
+
+                            <!-- Hardware & Privacy Pre-Check -->
+                            <div class="hardware-precheck-row">
+                                <div class="hw-item">
+                                    <label class="micro-label">VIDEO INPUT DEVICE</label>
+                                    <select id="telehealth-cam-select" class="form-select">
+                                        <option value="hd-webcam">HD Integrated FaceTime / Webcam (1080p)</option>
+                                        <option value="derm-scope">External USB Dermatoscopic Sensor</option>
+                                    </select>
+                                </div>
+                                <div class="hw-item">
+                                    <label class="micro-label">AUDIO INPUT (MIC)</label>
+                                    <select id="telehealth-mic-select" class="form-select">
+                                        <option value="built-in-mic">Default Built-in Array (Noise Suppression On)</option>
+                                        <option value="headset-mic">Bluetooth Studio Headset</option>
+                                    </select>
+                                </div>
+                                <div class="hw-audio-meter">
+                                    <label class="micro-label">MIC SIGNAL TEST</label>
+                                    <div class="audio-signal-bar">
+                                        <div class="audio-signal-fill"></div>
+                                    </div>
+                                    <span class="signal-ok-lbl">✓ Audio Input Ready</span>
+                                </div>
+                            </div>
+
+                            <!-- Launch Button Strip -->
+                            <div class="intake-actions-bar">
+                                <div class="encryption-notice">
+                                    <i data-lucide="lock"></i>
+                                    <span>256-Bit TLS End-to-End Encrypted Session • Complies with HIPAA Security Rule 45 CFR Part 160</span>
+                                </div>
+                                <button class="btn-hero-primary" onclick="window.startLiveConsultation(false)">
+                                    Confirm Intake & Enter Video Suite ↗
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Persisted Appointments & Past Prescriptions -->
+                        <div class="appointments-history-panel" id="telehealth-appointments-panel">
+                            <!-- Populated dynamically from localStorage appointments -->
+                        </div>
+                    </div>
+
+                    <!-- ============================================================== -->
+                    <!-- STAGE 2: THE VIRTUAL LIVE CONSULTATION SUITE (VIDEO ROOM)     -->
+                    <!-- ============================================================== -->
+                    <div class="telehealth-stage-view" id="view-telehealth-stage-2">
+                        
+                        <!-- Top Video Room Status Bar -->
+                        <div class="room-status-bar">
+                            <div class="room-doctor-meta">
+                                <img src="assets/dr_evelyn_vance.jpg" id="active-call-doc-avatar" class="room-doc-thumb" alt="Doctor">
+                                <div>
+                                    <strong id="active-call-doc-name">Dr. Evelyn Vance, MD, FAAD</strong>
+                                    <span class="room-doc-sub" id="active-call-doc-sub">Board-Certified Dermatologist • Lic #NY-48921</span>
+                                </div>
+                            </div>
+
+                            <div class="room-telemetry-cluster">
+                                <span class="badge-live-stream"><span class="stream-beacon"></span> LIVE WEBRTC 1080P</span>
+                                <div class="call-timer-box">
+                                    <i data-lucide="clock"></i>
+                                    <span id="call-timer-display">00:00</span>
+                                    <span class="timer-cap">/ 20:00</span>
+                                </div>
+                                <span class="badge-encrypted-p2p"><i data-lucide="lock"></i> P2P ENCRYPTED</span>
+                            </div>
+                        </div>
+
+                        <!-- Main Split Video Workspace (Video on Left, Drawer on Right) -->
+                        <div class="video-suite-layout" id="video-suite-layout">
+                            
+                            <!-- Left: Video Canvas & Controls -->
+                            <div class="video-canvas-column">
+                                <div class="video-stream-stage" id="video-stream-stage">
+                                    
+                                    <!-- High-Intensity Focus Derm-Light Overlay -->
+                                    <div class="derm-light-overlay hidden" id="derm-light-overlay">
+                                        <div class="derm-light-spotlight"></div>
+                                        <div class="derm-reticle-crosshair"></div>
+                                        <span class="derm-light-tag">DERMOSCOPIC HIGH-INTENSITY FOCUS RING ACTIVE</span>
+                                    </div>
+
+                                    <!-- Simulated High-Definition Doctor Feed -->
+                                    <div class="doctor-feed-container">
+                                        <img src="assets/dr_evelyn_call_feed.jpg" id="active-call-feed-img" class="doctor-feed-img" alt="Doctor Video Feed">
+                                        
+                                        <!-- Doctor Feed Overlays -->
+                                        <div class="feed-top-watermark">
+                                            <span class="watermark-pill">Dr. Evelyn Vance, MD • Live Clinical Telehealth Feed</span>
+                                            <div class="audio-wave-visualizer">
+                                                <span></span><span></span><span></span><span></span><span></span>
+                                            </div>
+                                        </div>
+
+                                        <!-- Live Dermatologist Subtitles/Directives -->
+                                        <div class="doctor-live-subtitles">
+                                            <span class="sub-label">DR. VANCE:</span>
+                                            <p id="doctor-subtitles-text">"I can see localized stratum corneum erosion along the left cheek. Let's discontinue direct acids for 14 days and initiate a 3:1:1 lipid recovery buffer."</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Picture-in-Picture (PiP) Patient Self View -->
+                                    <div class="pip-patient-window" id="pip-patient-window">
+                                        <video id="patient-webcam-stream" autoplay playsinline muted class="patient-camera-feed hidden"></video>
+                                        <div class="patient-feed-fallback" id="patient-fallback-feed">
+                                            <div class="patient-silhouette-avatar">
+                                                <i data-lucide="user"></i>
+                                            </div>
+                                            <span class="patient-cam-lbl" id="patient-cam-status-lbl">You (Camera Standby)</span>
+                                            <span class="patient-mic-status"><i data-lucide="mic"></i> Mic Live</span>
+                                        </div>
+                                        <div class="pip-control-buttons">
+                                            <button class="pip-mini-btn" id="btn-request-webcam" title="Enable / Retry Web Camera" onclick="window.requestPatientCameraStream(true)">
+                                                <i data-lucide="camera"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Freeze-Frame Snapshot Flash Effect Element -->
+                                    <div class="snapshot-flash-effect" id="snapshot-flash"></div>
+                                </div>
+
+                                <!-- Video Bottom Controls Toolbar -->
+                                <div class="video-controls-toolbar">
+                                    <div class="controls-left">
+                                        <button class="ctrl-btn" id="btn-toggle-mic" onclick="window.toggleMic()" title="Mute/Unmute Audio">
+                                            <i data-lucide="mic"></i>
+                                            <span>Mute</span>
+                                        </button>
+                                        <button class="ctrl-btn" id="btn-toggle-camera" onclick="window.toggleCamera()" title="Toggle Camera On/Off">
+                                            <i data-lucide="video"></i>
+                                            <span>Camera</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="controls-center">
+                                        <button class="ctrl-btn ctrl-amber" id="btn-toggle-dermlight" onclick="window.toggleDermLight()" title="Focus Dermatoscopic Ring-Light">
+                                            <i data-lucide="sun"></i>
+                                            <span>Derm-Light</span>
+                                        </button>
+                                        <button class="ctrl-btn ctrl-primary" id="btn-take-snapshot" onclick="window.captureDermSnapshot()" title="Capture High-Resolution Texture Snapshot">
+                                            <i data-lucide="camera"></i>
+                                            <span>High-Res Snapshot</span>
+                                        </button>
+                                        <button class="ctrl-btn" id="btn-toggle-drawer" onclick="window.toggleSideDrawer()" title="Toggle Side Drawer">
+                                            <i data-lucide="sidebar"></i>
+                                            <span>Dossier & Chat</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="controls-right">
+                                        <button class="ctrl-btn ctrl-danger" id="btn-end-call" onclick="window.endLiveConsultation()" title="End Video Call and Generate Prescription">
+                                            <i data-lucide="phone-off"></i>
+                                            <span>End Call & Review Rx</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Collapsible Side Drawer (Tabs: Live Chat & Shared Dossier) -->
+                            <div class="side-drawer-suite" id="side-drawer-suite">
+                                <div class="drawer-tabs-header">
+                                    <button class="drawer-tab-btn active" id="drawer-tab-chat-btn" onclick="window.switchDrawerTab('chat')">
+                                        <i data-lucide="message-square"></i> Live Chat
+                                    </button>
+                                    <button class="drawer-tab-btn" id="drawer-tab-dossier-btn" onclick="window.switchDrawerTab('dossier')">
+                                        <i data-lucide="file-text"></i> Shared Dossier
+                                    </button>
+                                </div>
+
+                                <!-- Drawer View 1: Live Encrypted Text Chat -->
+                                <div class="drawer-tab-content active" id="drawer-view-chat">
+                                    <div class="telehealth-chat-messages" id="telehealth-chat-container">
+                                        <!-- Populated dynamically by JS -->
+                                    </div>
+
+                                    <!-- Chat Input Bar -->
+                                    <form class="telehealth-chat-form" id="telehealth-chat-form" onsubmit="window.handleChatSubmit(event)">
+                                        <input type="text" id="telehealth-chat-input" class="telehealth-input" placeholder="Type a message or clinical question...">
+                                        <button type="button" class="btn-chat-attach" title="Attach file or photo" onclick="document.getElementById('zone-input-1').click()">
+                                            <i data-lucide="paperclip"></i>
+                                        </button>
+                                        <button type="submit" class="btn-chat-send" title="Send message">
+                                            <i data-lucide="send"></i>
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <!-- Drawer View 2: Shared Diagnostic Dossier -->
+                                <div class="drawer-tab-content" id="drawer-view-dossier">
+                                    <div class="shared-dossier-scroll">
+                                        <div class="dossier-block">
+                                            <span class="micro-label">LIVE BARRIER INTEGRITY INDEX</span>
+                                            <div class="barrier-score-display">
+                                                <div class="score-circle">68%</div>
+                                                <div>
+                                                    <strong>Compromised Acid Mantle</strong>
+                                                    <p>Elevated Transepidermal Water Loss (TEWL) secondary to multi-acid collision.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="dossier-block">
+                                            <span class="micro-label">DETECTED COLLISION CLASH</span>
+                                            <div class="clash-badge-alert">
+                                                <i data-lucide="alert-triangle"></i>
+                                                <div>
+                                                    <strong>Retinol 0.3% + Glycolic Acid 7%</strong>
+                                                    <span>Direct collision: Concurrent application destroys ceramide synthesis.</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="dossier-block">
+                                            <span class="micro-label">DERMATOLOGIST CLINICAL NOTES (LIVE)</span>
+                                            <div class="doctor-scratchpad-live">
+                                                <p>• Patient presents with acute contact irritant erythema on malar zones.</p>
+                                                <p>• Immediate cessation of chemical exfoliants & pure retinoids for 14 days.</p>
+                                                <p>• Prescribing Azelaic Acid 15% suspension for anti-inflammatory redness control.</p>
+                                                <p>• Mandatory 3:1:1 lipid replenishment buffer.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="dossier-block">
+                                            <span class="micro-label">CAPTURED HIGH-RES SNAPSHOTS</span>
+                                            <div class="snapshots-gallery-grid" id="snapshots-gallery">
+                                                <div class="snapshot-empty-msg">No freeze-frame captures yet. Click "High-Res Snapshot" on the bottom toolbar.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============================================================== -->
+                    <!-- STAGE 3: POST-CONSULT DIGITAL PRESCRIPTION & CARE PLAN        -->
+                    <!-- ============================================================== -->
+                    <div class="telehealth-stage-view" id="view-telehealth-stage-3">
+                        
+                        <!-- Printable Apothecary Medical Prescription Sheet -->
+                        <div class="rx-paper-container" id="printable-rx-sheet">
+                            
+                            <!-- Rx Header Banner -->
+                            <div class="rx-document-header">
+                                <div class="rx-clinic-brand">
+                                    <span class="rx-symbol">℞</span>
+                                    <div>
+                                        <h3 class="rx-brand-name">SkinWise Clinical Dermatology Atelier</h3>
+                                        <p class="rx-brand-sub">Medical Telehealth Division • License #NY-48921 • NPI: 1948201948</p>
+                                    </div>
+                                </div>
+                                <div class="rx-meta-stamp">
+                                    <span class="rx-doc-num" id="rx-doc-num">RECORD: Rx-2026-94821</span>
+                                    <span class="rx-date-stamp" id="rx-date-stamp">DATE: NOV 18, 2026</span>
+                                </div>
+                            </div>
+
+                            <!-- Patient & Doctor Identification Row -->
+                            <div class="rx-patient-doctor-row">
+                                <div class="rx-block">
+                                    <span class="micro-label">PATIENT IDENTIFICATION</span>
+                                    <strong class="rx-val-title">SkinWise Verified Patient</strong>
+                                    <span class="rx-val-sub" id="rx-patient-baseline">Baseline: Combination • Sensitivity: Moderate</span>
+                                </div>
+                                <div class="rx-block">
+                                    <span class="micro-label">PRESCRIBING DERMATOLOGIST</span>
+                                    <strong class="rx-val-title" id="rx-physician-name">Dr. Evelyn Vance, MD, FAAD</strong>
+                                    <span class="rx-val-sub">Senior Dermatopathologist • Johns Hopkins Fellow</span>
+                                </div>
+                                <div class="rx-block">
+                                    <span class="micro-label">CLINICAL ENCOUNTER</span>
+                                    <strong class="rx-val-title">20-Min Telehealth Suite</strong>
+                                    <span class="rx-val-sub">Encounter: Verified via WebRTC Encrypted Stream</span>
+                                </div>
+                            </div>
+
+                            <!-- Doctor's Diagnostic Assessment -->
+                            <div class="rx-diagnosis-banner">
+                                <span class="micro-label">PRIMARY CLINICAL DIAGNOSIS & ASSESSMENT</span>
+                                <p class="rx-diagnosis-text">
+                                    <strong>Diagnosis:</strong> Chemical-induced stratum corneum lipid disruption with acute secondary contact erythema (ICD-10 L24.89), precipitated by concurrent application of 7% Glycolic Acid and 0.3% Retinol.
+                                </p>
+                                <p class="rx-directive-text">
+                                    <strong>Clinical Directives:</strong> Strict 14-day cessation of all alpha/beta hydroxy direct acids and topical retinoids. Initiate therapeutic 15% Azelaic Acid gel suspension twice daily paired with biomimetic ceramide lipid barrier reconstruction.
+                                </p>
+                            </div>
+
+                            <!-- Prescribed Medical Routine Items (4-Step Prescription) -->
+                            <div class="rx-prescribed-routine-section">
+                                <span class="micro-label">FORMAL MEDICAL ROUTINE PRESCRIPTION</span>
+                                
+                                <div class="rx-medications-list">
+                                    <!-- Med 1 -->
+                                    <div class="rx-med-card">
+                                        <div class="rx-med-hdr">
+                                            <span class="rx-order">01</span>
+                                            <div>
+                                                <span class="rx-cat">PHYSIOLOGICAL CLEANSING</span>
+                                                <h4 class="rx-med-title">Gentle Amino Acid Mantle Cleanser (pH 5.5)</h4>
+                                            </div>
+                                            <span class="rx-timing-pill">AM / PM</span>
+                                        </div>
+                                        <p class="rx-instructions"><strong>Directions:</strong> Apply to wet skin with gentle circular motions. Rinse with lukewarm water only. Do not use washcloths or abrasive friction.</p>
+                                    </div>
+
+                                    <!-- Med 2 -->
+                                    <div class="rx-med-card active-treatment">
+                                        <div class="rx-med-hdr">
+                                            <span class="rx-order">02</span>
+                                            <div>
+                                                <span class="rx-cat">TARGETED THERAPEUTIC ACTIVE</span>
+                                                <h4 class="rx-med-title">Azelaic Acid 15% Therapeutic Gel Suspension</h4>
+                                            </div>
+                                            <span class="rx-timing-pill rx-pill-gold">Rx ACTIVE • AM & PM</span>
+                                        </div>
+                                        <p class="rx-instructions"><strong>Directions:</strong> Apply pea-sized layer to entire face after cleansing. Calms vascular redness and comedones without lipid stripping. Replaces harsh exfoliants.</p>
+                                    </div>
+
+                                    <!-- Med 3 -->
+                                    <div class="rx-med-card">
+                                        <div class="rx-med-hdr">
+                                            <span class="rx-order">03</span>
+                                            <div>
+                                                <span class="rx-cat">BARRIER RESTORATION BUFFER</span>
+                                                <h4 class="rx-med-title">Biomimetic Ceramide 3:1:1 + Cholesterol Lipid Balm</h4>
+                                            </div>
+                                            <span class="rx-timing-pill">AM / PM</span>
+                                        </div>
+                                        <p class="rx-instructions"><strong>Directions:</strong> Apply generously over Azelaic Acid. Seals stratum corneum micro-fissures and suppresses transepidermal water loss.</p>
+                                    </div>
+
+                                    <!-- Med 4 -->
+                                    <div class="rx-med-card">
+                                        <div class="rx-med-hdr">
+                                            <span class="rx-order">04</span>
+                                            <div>
+                                                <span class="rx-cat">BROAD-SPECTRUM PHOTOPROTECTION</span>
+                                                <h4 class="rx-med-title">Micronized Mineral Zinc Oxide SPF 50+ (Fragrance-Free)</h4>
+                                            </div>
+                                            <span class="rx-timing-pill">AM (MANDATORY)</span>
+                                        </div>
+                                        <p class="rx-instructions"><strong>Directions:</strong> 1/2 teaspoon applied every morning. Physical mineral shield to prevent post-inflammatory hyperpigmentation on sensitized mantle.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Doctor Verification Signature Stamp -->
+                            <div class="rx-signature-container">
+                                <div class="signature-stamp-box">
+                                    <div class="verified-seal-circle">
+                                        <i data-lucide="shield-check"></i>
+                                        <span>CLINICALLY VERIFIED & SIGNED</span>
+                                    </div>
+                                    <div class="signature-script-line">
+                                        <span class="cursive-sign">Dr. Evelyn Vance, MD</span>
+                                        <span class="sign-under-text">Evelyn Vance, MD, FAAD • Lic #NY-48921 • Board Certified</span>
+                                    </div>
+                                </div>
+                                <div class="rx-validity-note">
+                                    <span>Valid for 90 days from date of issuance across licensed dermatological pharmacies.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Post-Consult Action Controls Toolbar -->
+                        <div class="rx-post-actions-panel">
+                            <div class="sync-routine-highlight-box">
+                                <div class="sync-text-meta">
+                                    <div class="sync-badge"><i data-lucide="sparkles"></i> ONE-CLICK ROUTINE AUTOMATION</div>
+                                    <h4>Synchronize Prescription with Your SkinWise Routine</h4>
+                                    <p>Automatically update Module 03 (AM/PM Routine), archive your conflicting chemical acids, and activate the doctor's recovery steps.</p>
+                                </div>
+                                <button class="btn-hero-primary" id="btn-sync-prescription" onclick="window.applyDoctorPrescriptionToRoutine()">
+                                    ✨ Sync Prescription to My Routine →
+                                </button>
+                            </div>
+
+                            <div class="rx-secondary-buttons-row">
+                                <button class="btn-hero-secondary" onclick="window.downloadPrescriptionPDF()">
+                                    <i data-lucide="printer"></i> Download Printable Prescription (PDF)
+                                </button>
+                                <button class="btn-hero-secondary" onclick="window.switchTelehealthStage('stage-directory')">
+                                    <i data-lucide="calendar"></i> Book 14-Day Recovery Check-In
+                                </button>
+                                <button class="btn-text-action" onclick="window.switchTelehealthStage('stage-directory')">
+                                    ← Back to Dermatologist Directory
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- EDITORIAL FOOTER -->
+        <footer class="editorial-footer">
+            <div class="clinical-certs-strip">
+                <div class="cert-item"><i data-lucide="shield-check"></i> <span>Dermatologist Formulated</span></div>
+                <div class="cert-item"><i data-lucide="heart"></i> <span>Cruelty-Free & Vegan</span></div>
+                <div class="cert-item"><i data-lucide="droplet"></i> <span>pH 5.5 Biomimetic Acid Mantle</span></div>
+                <div class="cert-item"><i data-lucide="sparkles"></i> <span>Fragrance & Irritant Screened</span></div>
+            </div>
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <span class="footer-brand">skinwise<span class="brand-asterisk">*</span></span>
+                    <p class="footer-tagline">Clinical dermatology formulation & algorithmic skin barrier optimization.</p>
+                </div>
+                <div class="footer-col">
+                    <span class="footer-hdr">MODULES</span>
+                    <a href="#assessment" onclick="event.preventDefault(); window.switchTab('tab-assessment')">Diagnostic Wizard</a>
+                    <a href="#dashboard" onclick="event.preventDefault(); window.switchTab('tab-dashboard')">Skin Profile</a>
+                    <a href="#routine" onclick="event.preventDefault(); window.switchTab('tab-routine')">AM/PM Routine</a>
+                    <a href="#conflicts" onclick="event.preventDefault(); window.switchTab('tab-conflicts')">Conflict Checker</a>
+                    <a href="#telehealth" onclick="event.preventDefault(); window.switchTab('tab-telehealth')">09. Live Derm Telehealth</a>
+                </div>
+                <div class="footer-col">
+                    <span class="footer-hdr">RESOURCES</span>
+                    <a href="#inci" onclick="event.preventDefault(); window.switchTab('tab-inci')">INCI Decoder</a>
+                    <a href="#catalog" onclick="event.preventDefault(); window.switchTab('tab-catalog')">Product Match</a>
+                    <a href="#journal" onclick="event.preventDefault(); window.switchTab('tab-journal')">Progress Tracker</a>
+                    <a href="#shelf" onclick="event.preventDefault(); window.switchTab('tab-shelf')">Pantry Expiration</a>
+                </div>
+                <div class="footer-col">
+                    <span class="footer-hdr">CLINICAL DIRECTIVE</span>
+                    <p class="footer-disclaimer-text">
+                        SkinWise provides cosmetic and educational formulation guidance. Always patch-test new active products and consult a licensed dermatologist for prescription medical conditions.
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 SkinWise AI Atelier. All rights reserved.</span>
+                <div class="footer-bottom-actions">
+                    <button class="btn-reset-demo" id="btn-reset-demo-data" onclick="window.resetDemoData()" title="Clear localStorage and restore fresh demo state">
+                        <i data-lucide="rotate-ccw"></i> Reset Demo Data
+                    </button>
+                    <button class="btn-back-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Back to Top ↑</button>
+                </div>
+            </div>
+        </footer>
+
+        <!-- MODULE 8: AI CHAT ASSISTANT DRAWER -->
+        <div class="ai-chat-drawer" id="ai-chat-drawer">
+            <div class="drawer-header">
+                <div class="bot-info">
+                    <span class="bot-avatar-text">sw.</span>
+                    <div>
+                        <h3>skinwise. AI Studio</h3>
+                        <p class="bot-status"><span class="status-dot"></span> Persona Active</p>
+                    </div>
+                </div>
+                <button class="btn-close-drawer" id="close-ai-chat-btn"><i data-lucide="x"></i></button>
+            </div>
+
+            <div class="drawer-body" id="chat-messages-container">
+                <div class="chat-bubble bot">
+                    <div class="bubble-content">
+                        Hello. I am your skinwise formulation assistant. How can I help refine your routine or check active ingredient compatibility today?
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-prompts-bar">
+                <span class="micro-label" style="margin-bottom: 6px; display: block;">QUICK INQUIRIES:</span>
+                <div class="prompts-scroll">
+                    <button class="prompt-pill" onclick="window.sendQuickPrompt('Can I use Niacinamide with Vitamin C?')">Niacinamide + Vitamin C?</button>
+                    <button class="prompt-pill" onclick="window.sendQuickPrompt('My skin is peeling from Retinol, what do I adjust?')">Retinol Peeling Help</button>
+                    <button class="prompt-pill" onclick="window.sendQuickPrompt('Recommend a non-comedogenic mineral SPF')">Non-comedogenic SPF</button>
+                </div>
+            </div>
+
+            <div class="drawer-footer">
+                <form id="chat-form" onsubmit="return false;">
+                    <input type="text" id="chat-input" class="chat-input-field" placeholder="Ask about active ingredients or routines...">
+                    <button type="submit" class="btn-chat-send" id="chat-send-btn"><i data-lucide="arrow-up"></i></button>
+                </form>
+            </div>
+        </div>
+
+        <!-- CLINICAL DISCLAIMER MODAL -->
+        <div class="modal-backdrop hidden" id="disclaimer-modal">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3>Clinical Dermatology Disclaimer</h3>
+                    <button class="btn-close-modal" id="close-disclaimer-btn"><i data-lucide="x"></i></button>
+                </div>
+                <div class="modal-body">
+                    <p>SkinWise AI provides cosmetic formulation recommendations based on published dermatological literature and ingredient compatibility protocols.</p>
+                    <p><strong>Note:</strong> This application is designed for educational and routine optimization purposes and does not replace professional medical diagnosis or prescription treatment for cystic acne.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-dark" id="confirm-disclaimer-btn">Understood</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADD TO SHELF MODAL -->
+        <div class="modal-backdrop hidden" id="add-shelf-modal">
+            <div class="modal-card">
+                <div class="modal-header">
+                    <h3>Add Product to Pantry Shelf</h3>
+                    <button class="btn-close-modal" id="close-shelf-modal-btn"><i data-lucide="x"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="micro-label">PRODUCT NAME & BRAND</label>
+                        <input type="text" class="form-input" id="shelf-modal-name" placeholder="e.g. SkinCeuticals C E Ferulic">
+                    </div>
+                    <div class="form-group">
+                        <label class="micro-label">CATEGORY</label>
+                        <select class="form-select" id="shelf-modal-category">
+                            <option value="Cleanser">Cleanser</option>
+                            <option value="Serum">Serum / Treatment</option>
+                            <option value="Moisturizer">Moisturizer / Cream</option>
+                            <option value="SPF">SPF Sunscreen</option>
+                        </select>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label class="micro-label">DATE OPENED</label>
+                            <input type="date" class="form-input" id="shelf-modal-opened">
+                        </div>
+                        <div class="form-group">
+                            <label class="micro-label">PAO (PERIOD AFTER OPENING)</label>
+                            <select class="form-select" id="shelf-modal-pao">
+                                <option value="3">3 Months (L-Ascorbic Acid)</option>
+                                <option value="6" selected>6 Months</option>
+                                <option value="12">12 Months (1 Year)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-dark" id="submit-add-shelf-btn">Save to Shelf</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Editorial Toast Notifications -->
+    <div id="skinwise-toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- SkinWise Deterministic Engines & Main Application -->
+    <script src="skinwiseEngine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

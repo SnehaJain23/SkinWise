@@ -1,0 +1,116 @@
+{
+  "profile_summary": {
+    "identified_needs": [
+      "Non-comedogenic pore decongestion & acne management",
+      "Tyrosinase inhibition & post-inflammatory mark brightening",
+      "Epidermal lipid barrier support under stress and sun exposure"
+    ],
+    "barrier_caution_level": "Medium"
+  },
+  "am_routine": [
+    {
+      "step_number": 1,
+      "step_type": "Cleanser",
+      "key_ingredients_to_look_for": [
+        "Zinc PCA",
+        "Salicylic Acid 0.5%",
+        "Green Tea Extract"
+      ],
+      "recommended_product": "La Roche-Posay Toleriane Purifying Foaming Cleanser",
+      "estimated_price_range": "$$",
+      "usage_tip": "Massage onto damp skin for 60 seconds with lukewarm water; avoid harsh mechanical friction."
+    },
+    {
+      "step_number": 2,
+      "step_type": "Treatment/Serum",
+      "key_ingredients_to_look_for": [
+        "Niacinamide 5%",
+        "Sodium Ascorbyl Phosphate",
+        "Hyaluronic Acid"
+      ],
+      "recommended_product": "Paula's Choice 10% Niacinamide Booster",
+      "estimated_price_range": "$$",
+      "usage_tip": "Apply 3-4 drops evenly over face before moisturizing to neutralize oxidative stress."
+    },
+    {
+      "step_number": 3,
+      "step_type": "Moisturizer",
+      "key_ingredients_to_look_for": [
+        "Ceramide NP",
+        "Squalane",
+        "Glycerin"
+      ],
+      "recommended_product": "COSRX Oil-Free Ultra-Moisturizing Lotion",
+      "estimated_price_range": "$$",
+      "usage_tip": "Press gently into damp skin to lock in moisture without clogging pores."
+    },
+    {
+      "step_number": 4,
+      "step_type": "Sunscreen",
+      "key_ingredients_to_look_for": [
+        "Zinc Oxide 12%",
+        "Niacinamide",
+        "Broad Spectrum SPF 50+"
+      ],
+      "recommended_product": "Beauty of Joseon Relief Sun: Rice + Probiotics SPF50+",
+      "estimated_price_range": "$$",
+      "usage_tip": "Apply 1/4 teaspoon (two finger lengths) as final morning step 15 minutes prior to sun exposure."
+    }
+  ],
+  "pm_routine": [
+    {
+      "step_number": 1,
+      "step_type": "Oil Cleanser",
+      "key_ingredients_to_look_for": [
+        "Jojoba Seed Oil",
+        "Sunflower Seed Oil",
+        "PEG-20 Glyceryl Triisostearate"
+      ],
+      "recommended_product": "Then I Met You Living Cleansing Balm",
+      "estimated_price_range": "$$",
+      "usage_tip": "Apply to dry skin to melt away water-resistant SPF and sebum, then emulsify with lukewarm water."
+    },
+    {
+      "step_number": 2,
+      "step_type": "Water-based Cleanser",
+      "key_ingredients_to_look_for": [
+        "Amino Acid Surfactants",
+        "Glycerin",
+        "Allantoin"
+      ],
+      "recommended_product": "Youth To The People Superfood Cleanser",
+      "estimated_price_range": "$$",
+      "usage_tip": "Second step double cleanse to thoroughly purify pores without compromising the acid mantle."
+    },
+    {
+      "step_number": 3,
+      "step_type": "Active Treatment",
+      "key_ingredients_to_look_for": [
+        "Adapalene 0.1%",
+        "Encapsulated Retinol"
+      ],
+      "recommended_product": "Differin Gel 0.1% Adapalene Acne Treatment",
+      "estimated_price_range": "$$",
+      "usage_tip": "Apply a thin pea-sized layer to completely dry skin 2-3 nights per week to build tolerance."
+    },
+    {
+      "step_number": 4,
+      "step_type": "Moisturizer",
+      "key_ingredients_to_look_for": [
+        "Ceramide AP/EOP/NP",
+        "Cholesterol",
+        "Free Fatty Acids",
+        "Centella Asiatica"
+      ],
+      "recommended_product": "ILLIYOON Ceramide Ato Concentrate Cream",
+      "estimated_price_range": "$$",
+      "usage_tip": "Apply liberally as final step to reinforce lipid barrier and buffer retinoid activity overnight."
+    }
+  ],
+  "ingredient_conflicts_avoided": [
+    "Co-prescribing Retinoids and direct AHA/BHA exfoliating acids in the same PM routine was strictly avoided to prevent severe lipid barrier stripping and transepidermal water loss (TEWL).",
+    "Pure L-Ascorbic Acid (Vitamin C) was omitted alongside strong direct acids in the AM to eliminate low-pH mantle disruption and stinging on moderate-sensitivity skin.",
+    "Unbuffered harsh physical or high-percentage chemical exfoliants were excluded in favor of gentle 10% Azelaic Acid / Niacinamide to protect against neuro-sensory reactivation."
+  ],
+  "lifestyle_advice": "High sun exposure and elevated stress accelerate collagen oxidative damage and cortisol-driven sebum imbalance. Daily broad-spectrum SPF 50+ protection paired with evening ceramide barrier replenishment is critical to maintain epidermal integrity."
+}
